@@ -1,6 +1,6 @@
 # 001 · 和为 K 的最长连续子数组
 
-**相关任务**　[2026-12-28 课前摸底 · 算法题 01](../../tasks/2026-12-28-warmup.md) · [Python 实现与测试](001_longest_subarray.py)
+**相关任务**　[2026-12-28 课前摸底 · 算法题 01](../../tasks/2026-12-28-warmup.md) · [Python 实现与测试](../solutions/001_longest_subarray.py)
 
 [错题复盘](../mistakes/001_longest_subarray.md) · [当天日志与导师验收](../../logs/2026-12-28.md)
 

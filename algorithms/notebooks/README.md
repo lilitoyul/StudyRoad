@@ -1,0 +1,23 @@
+# 算法复习 Notebook
+
+已完成题目的 `.ipynb` 沿用[正式实现](../solutions/)的题号与题名。Notebook 调用原 `.py`，后续复习只补充 Notebook；同目录旧 Markdown 保留为历史来源，不再同步改写。
+
+| 题号 | 任务 | 复习入口 | 历史来源 | 正式实现 |
+| --- | --- | --- | --- | --- |
+| 001 | [2026-12-28 课前摸底](../../tasks/2026-12-28-warmup.md) | [和为 K 的最长连续子数组](001_longest_subarray.ipynb) | [原推导记录](001_longest_subarray.md) | [实现与测试](../solutions/001_longest_subarray.py) |
+
+## 运行与验证
+
+使用 Python 3.11 或更新版本与 Python Jupyter 内核。Notebook 的算法、状态输出和测试只用标准库；编辑器运行需 `ipykernel`，命令行验证另需 `nbformat` 与 `nbclient`。从仓库根目录或本目录启动，打开 Notebook 后选择 **Restart Kernel and Run All**。先顺序执行，之后可重复运行某个示例单元格。末尾问题仅给默认折叠的思考提示，不保存参考答案。
+
+在本机仓库根目录，用已安装上述依赖的隔离环境运行：
+
+```powershell
+python .agents/skills/learning-notes/scripts/validate_notebook.py algorithms/notebooks/001_longest_subarray.ipynb
+```
+
+验证脚本使用当前 Python 启动全新内核，默认以 Notebook 目录为工作目录，执行副本不写回文件。提交前清除无需保留的输出和执行计数，检查代码、附件及元数据中的敏感内容。详见 [Notebook 归档规范](../../AGENTS.md#jupyter-notebook-归档规范)。
+
+**实际完成情况**：第 001 题已有实现和引导下的推导，Notebook 整理这些现有成果；历史测试数据与本次可运行检查分别标注。
+
+**待解决问题**：独立重建证明和复做结果仍待学习者记录，导师验收状态不因生成 Notebook 而改变。

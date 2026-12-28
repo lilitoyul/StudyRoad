@@ -1,6 +1,6 @@
 # 001 · 从窗口判断到下标修正
 
-**相关任务**　[课前算法摸底第 01 题](../../tasks/2026-12-28-warmup.md) · [本人实现](../solutions/001_longest_subarray.py) · [解题笔记](../solutions/001_longest_subarray.md)
+**相关任务**　[课前算法摸底第 01 题](../../tasks/2026-12-28-warmup.md) · [本人实现](../solutions/001_longest_subarray.py) · [复习 Notebook](../notebooks/001_longest_subarray.ipynb)
 
 ## 实际完成情况
 

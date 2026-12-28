@@ -16,7 +16,7 @@
 | --- | --- |
 | 课程与协作 | [课程路线与章节索引](curriculum/ROADMAP.md) · [导师任务](tasks/) · [助教规则](AGENTS.md) |
 | 数学分析 | [笔记](mathematics/analysis/notes/) · [习题](mathematics/analysis/exercises/) · [错题](mathematics/analysis/mistakes/) |
-| 算法 | [解答与测试](algorithms/solutions/) · [错题复盘](algorithms/mistakes/) |
+| 算法 | [解答与测试](algorithms/solutions/) · [复习 Notebook](algorithms/notebooks/) · [错题复盘](algorithms/mistakes/) |
 | AI 与研究 | [论文阅读](research/papers/) · [可复现实验](research/experiments/) |
 | 学习记录 | [日志与阶段总结](logs/) |
 
