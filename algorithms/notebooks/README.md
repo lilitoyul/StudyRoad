@@ -6,6 +6,7 @@
 | --- | --- | --- | --- | --- |
 | 001 | [2026-12-28 课前摸底](../../tasks/2026-12-28-warmup.md) | [和为 K 的最长连续子数组](001_longest_subarray.ipynb) | [原推导记录](001_longest_subarray.md) | [实现与测试](../solutions/001_longest_subarray.py) |
 | 002 | [2026-12-28 正式课 01](../../tasks/2026-12-28.md) | [和不超过 K 的最长连续子数组](002_longest_subarray_at_most_k.ipynb) | [错题复盘](../mistakes/002_longest_subarray_at_most_k.md) | [实现与测试](../solutions/002_longest_subarray_at_most_k.py) |
+| 003 | [2026-12-28 自愿加练](../../tasks/2026-12-28-extra.md) | [最长无重复元素的连续子数组](003_longest_distinct_subarray.ipynb) | [原推导记录](003_longest_distinct_subarray.md) · [错题复盘](../mistakes/003_longest_distinct_subarray.md) | [实现与测试](../solutions/003_longest_distinct_subarray.py) |
 
 ## 运行与验证
 
@@ -16,10 +17,11 @@
 ```powershell
 python .agents/skills/learning-notes/scripts/validate_notebook.py algorithms/notebooks/001_longest_subarray.ipynb
 python .agents/skills/learning-notes/scripts/validate_notebook.py algorithms/notebooks/002_longest_subarray_at_most_k.ipynb
+python .agents/skills/learning-notes/scripts/validate_notebook.py algorithms/notebooks/003_longest_distinct_subarray.ipynb
 ```
 
 验证脚本使用当前 Python 启动全新内核，默认以 Notebook 目录为工作目录，执行副本不写回文件。提交前清除无需保留的输出和执行计数，检查代码、附件及元数据中的敏感内容。详见 [Notebook 归档规范](../../AGENTS.md#jupyter-notebook-归档规范)。
 
-**实际完成情况**：001 和 002 均有本人实现及引导下的推导。两个 Notebook 分别观测前缀和与滑动窗口，验证范围见[当日日志](../../logs/2026-12-28.md)。
+**实际完成情况**：001–003 均有本人实现及引导下的推导。复习时可分别观察前缀和、窗口和、重复值的最近下标，验证范围见[当日日志](../../logs/2026-12-28.md)。
 
 **待解决问题**：独立重建证明和复做结果仍待学习者记录，导师验收状态不因生成 Notebook 而改变。
