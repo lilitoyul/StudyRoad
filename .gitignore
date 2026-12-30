@@ -18,3 +18,11 @@ Thumbs.db
 !.env.example
 *.pem
 *.key
+
+# StudyRoad local answer desk (never commit drafts, tokens, or photos)
+.studyroad-private/
+/node_modules/
+/tools/answer-desk/node_modules/
+/tools/answer-desk/idea-plugin/.gradle/
+/tools/answer-desk/idea-plugin/.intellijPlatform/
+/tools/answer-desk/idea-plugin/build/

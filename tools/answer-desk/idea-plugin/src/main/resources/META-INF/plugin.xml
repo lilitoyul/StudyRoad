@@ -1,0 +1,12 @@
+<idea-plugin>
+  <id>studyroad.answer.desk</id>
+  <name>StudyRoad Answer Desk</name>
+  <vendor>StudyRoad</vendor>
+  <description>Open the local StudyRoad answer sheet in an IDEA tool window. Only localhost links from this project are accepted.</description>
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.modules.jcef</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <postStartupActivity implementation="studyroad.desk.DeskStartup"/>
+    <toolWindow id="StudyRoad 答题台" anchor="right" factoryClass="studyroad.desk.DeskToolWindow"/>
+  </extensions>
+</idea-plugin>
