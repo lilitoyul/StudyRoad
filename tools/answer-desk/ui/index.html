@@ -1,5 +1,36 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>StudyRoad · 答题台</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/katex.css"></head>
-<body><header><div class="brand"><span class="brandmark">∴</span><div>StudyRoad<small>独立思考 · 数学与算法</small></div></div><div id="header-actions"></div></header>
-<main id="app"><p class="muted">正在载入答卷…</p></main><div id="toast" role="status" aria-live="polite"></div>
-<dialog id="phone-dialog"><div class="dialog-head"><h2>手机传图</h2><button id="close-dialog" class="quiet">关闭</button></div><div id="phone-links"></div></dialog><script src="/app.js" defer></script></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>StudyRoad · 学习中心</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/katex.css">
+  <link rel="stylesheet" href="/center.css">
+  <link rel="stylesheet" href="/classroom.css">
+  <link rel="stylesheet" href="/library.css">
+  <link rel="stylesheet" href="/exam.css">
+  <script src="/center.js" defer></script>
+  <script src="/classroom.js" defer></script>
+  <script src="/library.js" defer></script>
+  <script src="/exam.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="center-header">
+    <div class="brand"><span class="brandmark" aria-hidden="true">∴</span>StudyRoad</div>
+    <nav id="center-nav" aria-label="学习中心" hidden></nav>
+    <div id="header-actions"></div>
+  </header>
+  <main>
+    <div id="app"><p class="muted">正在载入…</p></div>
+    <div id="library-panel" hidden></div>
+    <div id="exam-panel" hidden></div>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="phone-dialog" aria-labelledby="phone-heading">
+    <div class="dialog-head"><h2 id="phone-heading">手机传图</h2><button id="close-dialog" class="quiet">关闭</button></div>
+    <div id="phone-links"></div>
+  </dialog>
+</body>
+</html>

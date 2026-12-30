@@ -7,8 +7,9 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test test/*.test.cjs",
-    "demo": "node desk.cjs demo --phone"
+    "test": "node --test test",
+    "demo": "node desk.cjs demo",
+    "library": "node desk.cjs library"
   },
   "dependencies": {
     "markdown-it": "14.1.0",

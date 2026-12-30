@@ -8,6 +8,19 @@ function str(value, max, label, required = true) {
   if(typeof value !== 'string' || value.length > max || (required && !value.trim())) throw error('无效的 '+label);
   return value;
 }
+/** 显式模式优先。旧题包只根据题面推断初始工具，不改变答案内容。 */
+function editorSettings(q, title, prompt) {
+  if(q.mode !== undefined && !['text','math','code'].includes(q.mode)) throw error('未知的作答模式');
+  const language=q.language;
+  if(language !== undefined && (typeof language !== 'string'|| !/^[A-Za-z][A-Za-z0-9+#_.-]{0,23}$/.test(language))) {
+    throw error('无效的编程语言标识');
+  }
+  const text=title+'\n'+prompt;
+  const code=language || /编写|补全代码|写出代码|编程实现|实现(?:一个|函数)|def \w+\s*\(|\x60{3}[a-z]+/i.test(text);
+  const math=/\$[^$\n]+\$|证明|推导|手算|公式|等式|不等式|[∑∫∀∃⇒⇔]/.test(text);
+  const mode=q.mode ?? (code?'code':math?'math':'text');
+  return language ? {mode, language} : {mode};
+}
 function paper(input) {
   if(!input || !Array.isArray(input.questions) || input.questions.length < 1 || input.questions.length > 30) throw error('试卷需要 1–30 道题');
   const seen = new Set();
@@ -15,7 +28,8 @@ function paper(input) {
     questions: input.questions.map(q => {
       if(!q || typeof q !== 'object') throw error('无效题目');
       const qid = id(q.id); if(seen.has(qid)) throw error('题号重复'); seen.add(qid);
-      return {id:qid, title:str(q.title,180,'题目标题'), prompt:str(q.prompt,20000,'题面')};
+      const title=str(q.title,180,'题目标题'), prompt=str(q.prompt,20000,'题面');
+      return {id:qid,title,prompt,...editorSettings(q,title,prompt)};
     }) };
 }
 function token() { return randomBytes(32).toString('hex'); }

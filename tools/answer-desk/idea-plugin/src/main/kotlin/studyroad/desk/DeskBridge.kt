@@ -13,6 +13,7 @@ import com.intellij.ui.content.ContentFactory
 import com.intellij.ui.jcef.JBCefApp
 import com.intellij.ui.jcef.JBCefBrowser
 import com.intellij.util.concurrency.AppExecutorUtil
+import java.awt.BorderLayout
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
@@ -22,6 +23,7 @@ import java.util.UUID
 import java.util.concurrent.ScheduledFuture
 import java.util.concurrent.TimeUnit
 import javax.swing.JLabel
+import javax.swing.JPanel
 import javax.swing.SwingConstants
 
 private const val WINDOW = "StudyRoad 答题台"
@@ -40,7 +42,7 @@ class DeskStartup : ProjectActivity {
 @Service(Service.Level.PROJECT)
 class DeskBridge(private val project: Project) : Disposable {
     private var poller: ScheduledFuture<*>? = null
-    private var browser: JBCefBrowser? = null
+    private var navigate: ((String) -> Unit)? = null
     @Volatile private var last: String? = null
 
     fun start() {
@@ -68,14 +70,16 @@ class DeskBridge(private val project: Project) : Disposable {
         last = message
         val manager = ToolWindowManager.getInstance(project)
         manager.invokeLater {
-            if (project.isDisposed || !JBCefApp.isSupported()) return@invokeLater
+            if (project.isDisposed || last != message || !JBCefApp.isSupported()) return@invokeLater
             val window = manager.getToolWindow(WINDOW) ?: return@invokeLater
             window.activate({
-                val view = browser ?: return@activate
-                view.loadURL(url)
-                // Acknowledge only after the embedded browser receives the URL.
+                if (project.isDisposed || last != message) return@activate
+                val open = navigate ?: return@activate
+                open(url)
+                // 仅确认已发起导航。页面挂载后的回执由桌面服务单独核验。
                 AppExecutorUtil.getAppExecutorService().execute {
                     try {
+                        if (project.isDisposed || last != message) return@execute
                         val temp = folder.resolve("ide-ack-" + UUID.randomUUID() + ".tmp")
                         Files.writeString(temp, message)
                         try {
@@ -89,8 +93,8 @@ class DeskBridge(private val project: Project) : Disposable {
         }
     }
 
-    fun connect(view: JBCefBrowser) { browser = view }
-    override fun dispose() { poller?.cancel(false); poller = null; browser = null }
+    fun connect(open: (String) -> Unit) { navigate = open }
+    override fun dispose() { poller?.cancel(false); poller = null; navigate = null }
 }
 
 class DeskToolWindow : ToolWindowFactory, DumbAware {
@@ -103,10 +107,18 @@ class DeskToolWindow : ToolWindowFactory, DumbAware {
             return
         }
         val view = JBCefBrowser()
-        view.loadHTML("<html><body style='font-family:sans-serif;padding:24px'><h2>StudyRoad 答题台</h2><p>等待 Codex CLI 出题。新答卷将自动显示在这里。</p></body></html>")
-        val content = factory.createContent(view.component, "", false)
+        // 等待提示使用 Swing。异步加载占位 HTML 会与首次打开答卷争用同一个浏览器。
+        val waiting = JLabel("等待 Codex CLI 出题。新答卷将自动显示在这里。", SwingConstants.CENTER)
+        val panel = JPanel(BorderLayout()).apply {
+            add(waiting, BorderLayout.NORTH)
+            add(view.component, BorderLayout.CENTER)
+        }
+        val content = factory.createContent(panel, "", false)
         content.setDisposer(view)
         toolWindow.contentManager.addContent(content)
-        project.service<DeskBridge>().connect(view)
+        project.service<DeskBridge>().connect { url ->
+            waiting.isVisible = false
+            view.loadURL(url)
+        }
     }
 }
